@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Si Kombi: Game Seru Kombinasi</title>
+<meta name="claude:search" content="Game kuis interaktif matematika khusus materi kombinasi (kaidah pencacahan): rumus C(n,r), sifat kombinasi, beda permutasi dan kombinasi, kalkulator kombinasi, contoh soal, dan 15 soal pilihan ganda A sampai E dari mudah sampai sulit dengan skor dan maskot lucu.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#e9fbf4;--card:#fff;--ink:#12332b;--mut:#4f7468;--pri:#0f9d82;--pri2:#ff8a3d;--ok:#1fa971;--no:#e5484d;--line:#cdeee3;--hl:#fff0b8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1f1b;--card:#173029;--ink:#e8fff8;--mut:#9fd0c2;--pri:#3fd9bb;--pri2:#ffa566;--ok:#3ddc97;--no:#ff6b70;--line:#26493f;--hl:#4a3d12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1f1b;--card:#173029;--ink:#e8fff8;--mut:#9fd0c2;--pri:#3fd9bb;--pri2:#ffa566;--ok:#3ddc97;--no:#ff6b70;--line:#26493f;--hl:#4a3d12;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+#app{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 4px 0 var(--line)}
+h1{font-size:26px;line-height:1.2;margin:6px 0}h2{font-size:21px;margin:0 0 10px}h3{font-size:17px;margin:0 0 6px;color:var(--pri)}
+.c{text-align:center}.mut{color:var(--mut);font-size:14px}
+.mas{font-size:72px;display:inline-block;animation:bob 2s ease-in-out infinite}
+.pop{animation:pop .5s}
+@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+@keyframes pop{30%{transform:scale(1.35) rotate(-8deg)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bubble{background:var(--hl);color:#2b2340;border-radius:16px;padding:10px 14px;margin:8px 0;font-weight:600}
+input{width:100%;font:inherit;padding:12px 14px;margin:6px 0;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus{outline:3px solid var(--pri);border-color:transparent}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:16px;padding:13px 22px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.25);width:100%;margin-top:8px}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.alt{background:var(--card);color:var(--pri);border:2px solid var(--pri);box-shadow:none}
+.goal{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:14px;border:2px dashed var(--line);margin:8px 0;cursor:pointer;background:none;width:100%;text-align:left;color:var(--ink)}
+.goal.on{border-style:solid;border-color:var(--ok);background:var(--hl);color:#2b2340}
+.rule{border-left:6px solid var(--pri2);padding:4px 0 4px 12px;margin:12px 0}
+.f{background:var(--hl);color:#2b2340;padding:2px 8px;border-radius:8px;font-family:Consolas,monospace;font-weight:700;display:inline-block}
+.ex .ans{display:none;margin-top:8px;padding:10px;border-radius:12px;background:var(--hl);color:#2b2340}
+.ex.open .ans{display:block}
+.bar{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--pri2));transition:width .4s}
+.top{display:flex;justify-content:space-between;gap:8px;font-weight:700;margin-bottom:8px;flex-wrap:wrap}
+.lv{display:inline-block;padding:3px 12px;border-radius:99px;color:#fff;font-size:13px;font-weight:700}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:12px;margin:8px 0;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.opt b{background:var(--pri);color:#fff;border-radius:10px;min-width:30px;height:30px;display:grid;place-items:center}
+.opt.ok{border-color:var(--ok);background:var(--ok);color:#fff}.opt.no{border-color:var(--no);background:var(--no);color:#fff;animation:shake .35s}
+.opt.ok b,.opt.no b{background:rgba(255,255,255,.3)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);display:flex;gap:8px;justify-content:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+.nav button{flex:1;max-width:200px;margin:0}
+.big{font-size:56px;font-weight:800;color:var(--pri)}
+.stars{font-size:38px;letter-spacing:4px}
+.calc{display:flex;gap:10px}.calc div{flex:1}
+.res{font-size:34px;font-weight:800;color:var(--pri);text-align:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="nav" id="nav"></div>
+<script>
+var Q=[
+["mudah","Nilai dari C(4,2) adalah ...",["6","8","10","12","4"],0,"C(4,2) = (4×3)/(2×1) = 6."],
+["mudah","Nilai dari C(5,5) adalah ...",["0","5","1","10","25"],2,"Memilih semua unsur hanya ada 1 cara: C(n,n) = 1."],
+["mudah","Dari 5 buah berbeda, Dito memilih 2 buah untuk dibawa. Berapa cara memilihnya?",["20","5","7","15","10"],4,"Urutan tidak penting: C(5,2) = (5×4)/(2×1) = 10."],
+["mudah","Empat teman saling berjabat tangan satu kali dengan tiap teman lain. Berapa jabat tangan yang terjadi?",["8","6","12","4","16"],1,"Satu jabat tangan = pilih 2 orang dari 4: C(4,2) = 6."],
+["mudah","Nilai dari C(7,2) adalah ...",["14","42","35","21","28"],3,"C(7,2) = (7×6)/(2×1) = 21."],
+["sedang","Nilai dari C(8,3) adalah ...",["24","336","56","28","112"],2,"C(8,3) = (8×7×6)/(3×2×1) = 336/6 = 56."],
+["sedang","Nilai dari C(10,8) adalah ...",["45","90","80","10","20"],0,"Pakai sifat C(n,r) = C(n,n−r): C(10,8) = C(10,2) = (10×9)/2 = 45."],
+["sedang","Dari 7 siswa dipilih 4 siswa untuk lomba cerdas cermat (tanpa jabatan). Berapa cara memilihnya?",["28","35","840","21","70"],1,"C(7,4) = C(7,3) = (7×6×5)/(3×2×1) = 35."],
+["sedang","Dari 4 putra dan 3 putri dipilih 2 putra dan 2 putri. Berapa cara memilihnya?",["12","24","7","21","18"],4,"C(4,2) × C(3,2) = 6 × 3 = 18."],
+["sedang","Ada 6 tim sepak bola. Setiap tim bertemu tim lain tepat satu kali. Berapa banyak pertandingan?",["30","12","18","15","36"],3,"Satu pertandingan = pilih 2 tim dari 6: C(6,2) = 15."],
+["sulit","Jika C(n,2) = 28, maka nilai n adalah ...",["6","7","9","10","8"],4,"n(n−1)/2 = 28 → n(n−1) = 56 = 8 × 7, jadi n = 8."],
+["sulit","Dari 9 orang akan dibentuk panitia 3 orang. Jika dua orang tertentu (A dan B) harus ikut, berapa cara membentuk panitia?",["7","84","21","35","36"],0,"A dan B sudah pasti masuk, tinggal pilih 1 dari 7 orang: C(7,1) = 7."],
+["sulit","Dari 6 putra dan 4 putri dipilih 4 orang dengan paling sedikit 1 putri. Berapa cara memilihnya?",["210","225","195","15","180"],2,"Total C(10,4) = 210. Tanpa putri (semua putra) C(6,4) = 15. Jadi 210 − 15 = 195."],
+["sulit","Ada 8 titik pada sebuah bidang dan tidak ada tiga titik yang segaris. Berapa banyak segitiga yang dapat dibuat?",["336","28","112","56","24"],3,"Segitiga = pilih 3 titik dari 8: C(8,3) = 56."],
+["sulit","Dari 10 soal, siswa harus mengerjakan 8 soal dan soal nomor 1 sampai 3 wajib dikerjakan. Berapa cara memilih soal?",["45","21","56","35","120"],1,"3 soal sudah wajib, pilih 5 lagi dari 7 soal: C(7,5) = C(7,2) = 21."]
+];
+var COL={mudah:"#1fa971",sedang:"#d97706",sulit:"#e5484d"};
+var S={p:0,nama:"",kelas:"",qi:0,score:0,streak:0,best:0,right:0,pick:-1,goals:[0,0,0,0,0],cn:6,cr:2};
+function $(i){return document.getElementById(i)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function who(){return S.nama?esc(S.nama):"Teman"}
+function msg(ok){var a=ok?["Mantap! 🎉","Yeay, benar! ⭐","Kamu jago banget! 🔥","Otakmu encer! 🧠"]:["Ups, coba lagi di soal berikutnya! 💪","Hampir! Baca pembahasannya ya 📖","Salah itu bagian dari belajar 🌱"];return a[Math.floor(Math.random()*a.length)]}
+function go(n){S.p=n;window.scrollTo(0,0);R()}
+function nav(){var h="";if(S.p>0&&S.p<3)h+='<button class="btn alt" onclick="go('+(S.p-1)+')">⬅ Kembali</button>';
+if(S.p<2)h+='<button class="btn" onclick="go('+(S.p+1)+')">Lanjut ➡</button>';
+if(S.p==2)h+='<button class="btn" onclick="startQ()">🎮 Mulai Game!</button>';
+$("nav").innerHTML=h;$("nav").style.display=h?"flex":"none"}
+function startQ(){S.qi=0;S.score=0;S.streak=0;S.best=0;S.right=0;S.pick=-1;go(3)}
+function cover(){return '<div class="card c"><div class="mas">🍕</div><h1>Si Kombi:<br>Game Seru Kombinasi</h1><p class="mut">Kaidah pencacahan: memilih tanpa peduli urutan!</p><div style="text-align:left"><label class="mut">Nama</label><input placeholder="Tulis namamu" value="'+esc(S.nama)+'" oninput="S.nama=this.value"><label class="mut">Kelas</label><input placeholder="Contoh: XII IPA 1" value="'+esc(S.kelas)+'" oninput="S.kelas=this.value"></div></div><div class="bubble c">Halo, aku Si Kombi! Yuk belajar memilih dengan cerdas! 🍕</div>'}
+function tujuan(){var g=["Menjelaskan arti kombinasi dan perbedaannya dengan permutasi.","Menghitung kombinasi dengan rumus C(n,r).","Menggunakan sifat C(n,r) = C(n,n−r) untuk mempermudah hitungan.","Menyelesaikan soal kombinasi dari dua kelompok (putra dan putri, dsb).","Menyelesaikan soal cerita kombinasi sehari-hari, termasuk syarat “wajib” dan “paling sedikit”."];
+var h='<div class="card"><h2>🎯 Tujuan Pembelajaran</h2><p class="mut">Setelah belajar, '+who()+' diharapkan mampu (ketuk untuk mencentang):</p>';
+g.forEach(function(t,i){h+='<button class="goal'+(S.goals[i]?" on":"")+'" onclick="S.goals['+i+']^=1;R()"><span>'+(S.goals[i]?"✅":"⬜")+'</span><span>'+t+'</span></button>'});
+return h+'</div><div class="bubble c">'+(S.goals.every(Boolean)?"Semua tujuan siap dikuasai! 🚀":"Semangat, kita kejar semua tujuannya! 🍕")+'</div>'}
+function comb(n,r){if(r<0||r>n)return 0;r=Math.min(r,n-r);var x=1;for(var i=1;i<=r;i++)x=x*(n-r+i)/i;return Math.round(x)}
+function calc(){S.cn=Math.max(0,Math.min(30,+$("cn").value||0));S.cr=Math.max(0,Math.min(30,+$("cr").value||0));$("cres").innerHTML=S.cr>S.cn?"r tidak boleh lebih dari n 😅":"C("+S.cn+","+S.cr+") = "+comb(S.cn,S.cr).toLocaleString("id-ID")}
+function exs(){var E=[["Contoh 1","Dari 4 huruf A, B, C, D dipilih 2 huruf. Berapa cara, dan apa saja pasangannya?","C(4,2) = (4×3)/(2×1) = <b>6 cara</b>: AB, AC, AD, BC, BD, CD. (AB sama dengan BA, jadi dihitung sekali.)"],["Contoh 2","Dari 7 siswa dipilih 3 siswa untuk membersihkan kelas. Berapa cara?","C(7,3) = (7×6×5)/(3×2×1) = <b>35 cara</b>."],["Contoh 3 (dua kelompok)","Dari 4 putra dan 3 putri dipilih 3 putra dan 2 putri. Berapa cara?","C(4,3) × C(3,2) = 4 × 3 = <b>12 cara</b>."],["Contoh 4 (jabat tangan)","Ada 6 orang saling berjabat tangan sekali. Berapa jabat tangan?","C(6,2) = (6×5)/2 = <b>15 jabat tangan</b>."]];
+return E.map(function(e,i){return '<div class="ex card" id="ex'+i+'"><h3>'+e[0]+'</h3><div>'+e[1]+'</div><button class="btn alt" onclick="$(\'ex'+i+'\').classList.toggle(\'open\')">👀 Lihat jawaban</button><div class="ans">'+e[2]+'</div></div>'}).join("")}
+function materi(){return '<div class="card"><h2>📚 Materi: Kombinasi</h2><p>Kombinasi adalah banyak cara memilih <i>r</i> unsur dari <i>n</i> unsur berbeda <b>tanpa memperhatikan urutan</b>. Memilih A lalu B dianggap sama dengan B lalu A.</p>'+
+'<div class="rule"><h3>1. Rumus Kombinasi</h3><span class="f">C(n,r) = n! / (r! · (n−r)!)</span><br>Cara cepat: tulis r faktor turun dari n, bagi dengan r!.<br>Contoh: C(6,2) = (6×5)/(2×1) = 15.</div>'+
+'<div class="rule"><h3>2. Sifat-sifat</h3><span class="f">C(n,0) = 1</span> <span class="f">C(n,n) = 1</span> <span class="f">C(n,1) = n</span><br><span class="f">C(n,r) = C(n,n−r)</span><br>Contoh: C(10,8) = C(10,2) = 45.</div>'+
+'<div class="rule"><h3>3. Beda Permutasi dan Kombinasi</h3>Permutasi: urutan penting (juara 1, 2, 3, susunan duduk).<br>Kombinasi: urutan tidak penting (tim, panitia, jabat tangan).<br><span class="f">P(n,r) = C(n,r) × r!</span></div>'+
+'<div class="rule"><h3>4. Dua Kelompok</h3>Pilih <i>x</i> dari kelompok pertama (<i>a</i> orang) DAN <i>y</i> dari kelompok kedua (<i>b</i> orang):<br><span class="f">C(a,x) × C(b,y)</span></div>'+
+'<div class="rule"><h3>5. Syarat Khusus</h3>Ada yang wajib ikut: kurangi n dan r.<br>“Paling sedikit 1”: hitung total, lalu kurangi kasus tidak ada sama sekali.</div>'+
+'<div class="bubble">💡 Tips: tanya dirimu, “kalau urutannya ditukar, apakah hasilnya dianggap sama?” Ya → kombinasi.</div></div>'+
+'<div class="card"><h2>🧪 Kalkulator Si Kombi</h2><div class="calc"><div><label class="mut">n</label><input id="cn" type="number" inputmode="numeric" min="0" max="30" value="'+S.cn+'" oninput="calc()"></div><div><label class="mut">r</label><input id="cr" type="number" inputmode="numeric" min="0" max="30" value="'+S.cr+'" oninput="calc()"></div></div><div class="res" id="cres">C('+S.cn+','+S.cr+') = '+comb(S.cn,S.cr)+'</div></div>'+
+'<h2 style="margin:6px 4px">✏️ Contoh Soal</h2>'+exs()}
+function quiz(){var q=Q[S.qi],h='<div class="top"><span>👤 '+who()+'</span><span>⭐ '+S.score+'</span><span>🔥 '+S.streak+'</span></div><div class="bar"><i style="width:'+(S.qi/Q.length*100)+'%"></i></div><div class="card" style="margin-top:12px"><div class="top"><span class="lv" style="background:'+COL[q[0]]+'">'+q[0].toUpperCase()+'</span><span class="mut">Soal '+(S.qi+1)+' / '+Q.length+'</span></div><h3 style="color:var(--ink);font-size:18px;line-height:1.45">'+q[1]+'</h3>';
+q[2].forEach(function(o,i){var c="";if(S.pick>=0){if(i==q[3])c=" ok";else if(i==S.pick)c=" no"}
+h+='<button class="opt'+c+'" '+(S.pick>=0?"disabled":"")+' onclick="ans('+i+')"><b>'+"ABCDE"[i]+'</b><span>'+o+'</span></button>'});
+h+='</div>';
+if(S.pick>=0){var ok=S.pick==q[3];h+='<div class="card c"><div class="mas pop">'+(ok?"🥳":"😵")+'</div><div class="bubble">'+msg(ok)+'</div><div style="text-align:left"><b>Pembahasan:</b> '+q[4]+'</div><button class="btn" onclick="nextQ()">'+(S.qi==Q.length-1?"🏁 Lihat Hasil":"Soal berikutnya ➡")+'</button></div>'}
+return h}
+function ans(i){if(S.pick>=0)return;S.pick=i;var q=Q[S.qi];if(i==q[3]){S.streak++;S.right++;S.best=Math.max(S.best,S.streak);S.score+=({mudah:10,sedang:20,sulit:30})[q[0]]+(S.streak>=3?5:0)}else S.streak=0;R()}
+function nextQ(){S.pick=-1;if(S.qi==Q.length-1)go(4);else{S.qi++;window.scrollTo(0,0);R()}}
+function hasil(){var r=S.right,st=r>=13?3:r>=9?2:r>=5?1:0,t=r>=13?"Raja Kombinasi! 👑":r>=9?"Jagoan Memilih! 🏅":r>=5?"Lumayan, terus berlatih! 🌱":"Jangan menyerah, ulangi ya! 💪";
+return '<div class="card c"><div class="mas">'+(r>=9?"🏆":"🍕")+'</div><h1>Hasil '+who()+'</h1><p class="mut">'+(S.kelas?"Kelas "+esc(S.kelas):"")+'</p><div class="stars">'+"⭐".repeat(st)+"☆".repeat(3-st)+'</div><div class="big">'+S.score+'</div><p class="mut">poin (maksimal 365)</p><div class="bubble">'+t+'</div><p>Benar <b>'+r+'</b> dari '+Q.length+' soal<br>Streak terbaik: <b>'+S.best+'</b> 🔥</p><button class="btn" onclick="startQ()">🔄 Main Lagi</button><button class="btn alt" onclick="go(2)">📚 Baca Materi Lagi</button></div>'}
+function R(){var v=[cover,tujuan,materi,quiz,hasil][S.p]();$("app").innerHTML=v;nav()}
+R();
+</script>
+</body>
+</html>
